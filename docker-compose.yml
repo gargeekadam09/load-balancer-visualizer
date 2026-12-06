@@ -1,0 +1,33 @@
+
+services:
+  server1:
+    image: load-balancer-backend:1.0
+    environment:
+      SERVER_ID: Server-01
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  server2:
+    image: load-balancer-backend:1.0
+    environment:
+      SERVER_ID: Server-02
+    ports:
+      - "127.0.0.1:3001:3000"
+
+  server3:
+    image: load-balancer-backend:1.0
+    environment:
+      SERVER_ID: Server-03
+    ports:
+      - "127.0.0.1:3002:3000"
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - server1
+      - server2
+      - server3
